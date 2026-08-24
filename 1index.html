@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question For You ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #feada6 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Container Card */
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(220, 20, 60, 0.25);
+            text-align: center;
+            max-width: 380px;
+            width: 90%;
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(8px);
+            border: 2px solid #ffffff;
+        }
+
+        /* Screens */
+        .screen { display: none; flex-direction: column; align-items: center; }
+        .screen.active { display: flex; animation: fadeIn 0.5s ease-in-out; }
+
+        .emoji {
+            font-size: 50px;
+            margin-bottom: 15px;
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 34px;
+            color: #d63384;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        p {
+            color: #555;
+            font-size: 15px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        /* Progress Dots */
+        .progress-dots {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #ffd1dc;
+            transition: all 0.3s ease;
+        }
+        .dot.active {
+            background-color: #ff4757;
+            transform: scale(1.2);
+        }
+
+        /* Buttons */
+        .btn-container { display: flex; gap: 12px; justify-content: center; width: 100%; flex-wrap: wrap; }
+        .btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 12px 26px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(255, 71, 87, 0.6); }
+
+        /* Final Screen Special Styling */
+        .final-title {
+            font-size: 42px;
+            color: #ff4757;
+            animation: heartBeat 1.2s infinite;
+        }
+
+        /* Floating Hearts Background */
+        .heart {
+            position: absolute;
+            color: rgba(255, 75, 110, 0.35);
+            font-size: 20px;
+            animation: float 6s infinite linear;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.15); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.15); }
+            70% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- Progress Indicator -->
+        <div class="progress-dots" id="dotsContainer">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+
+        <!-- Question 1 -->
+        <div class="screen active" id="q1">
+            <div class="emoji">🎁</div>
+            <h1>Hey, do you have a minute?</h1>
+            <p>I have something special to ask you step by step...</p>
+            <div class="btn-container">
+                <button class="btn" onclick="nextQuestion(2)">Yes, tell me! ✨</button>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="screen" id="q2">
+            <div class="emoji">💭</div>
+            <h1>Question 1:</h1>
+            <p>Do you know who thinks about you all day long?</p>
+            <div class="btn-container">
+                <button class="btn" onclick="nextQuestion(3)">Who? Tell me! 👀</button>
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="screen" id="q3">
+            <div class="emoji">⭐</div>
+            <h1>Question 2:</h1>
+            <p>Who makes my entire day brighter just with a simple smile?</p>
+            <div class="btn-container">
+                <button class="btn" onclick="nextQuestion(4)">Is it me? 😊</button>
+            </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="screen" id="q4">
+            <div class="emoji">👑</div>
+            <h1>Question 3:</h1>
+            <p>Who is the most special and precious person in my life?</p>
+            <div class="btn-container">
+                <button class="btn" onclick="nextQuestion(5)">Obviously me! 💖</button>
+            </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="screen" id="q5">
+            <div class="emoji">🔐</div>
+            <h1>One Last Question...</h1>
+            <p>Are you ready for the final secret message?</p>
+            <div class="btn-container">
+                <button class="btn" onclick="nextQuestion(6)">Yes, show me! 🙈</button>
+            </div>
+        </div>
+
+        <!-- Final Screen -->
+        <div class="screen" id="q6">
+            <div class="emoji">💖</div>
+            <h1 class="final-title">I Love You!</h1>
+            <p>You are my whole world! Thank you for being so amazing and special to me. 🥰✨❤️</p>
+        </div>
+    </div>
+
+    <script>
+        function nextQuestion(step) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('q' + step).classList.add('active');
+
+            // Update progress dots
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                if (index < step) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+
+            // Hide dots on final page
+            if (step === 6) {
+                document.getElementById('dotsContainer').style.display = 'none';
+            }
+        }
+
+        // Animated Hearts Background
+        function createHearts() {
+            for(let i = 0; i < 18; i++) {
+                let heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                document.body.appendChild(heart);
+            }
+        }
+        createHearts();
+    </script>
+</body>
+</html>
